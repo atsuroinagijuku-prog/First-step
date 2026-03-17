@@ -85,23 +85,65 @@ Always confirm with the user before:
 
 ---
 
+## Tech Stack
+
+- **Framework:** Next.js 14 (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS
+- **Font:** Noto Sans JP (Google Fonts)
+
 ## Project Setup
 
-As this project is in its initial stage, no build system, dependencies, or scripts exist yet. When they are added, document them below.
+```bash
+npm install
+npm run dev      # Start dev server at http://localhost:3000
+npm run build    # Production build
+npm run lint     # ESLint
+```
 
-### Future Sections to Add
+## Directory Structure
 
-When the project evolves, update this file to include:
+```
+/
+├── app/
+│   ├── layout.tsx      # Root layout, metadata, global CSS import
+│   ├── page.tsx        # Home page — composes all sections
+│   └── globals.css     # Tailwind directives + custom component classes
+├── components/
+│   ├── Header.tsx      # Sticky nav with mobile hamburger menu
+│   ├── Hero.tsx        # Full-screen hero with headline, stats, CTAs
+│   ├── Features.tsx    # 6-card grid of selling points
+│   ├── ContactForm.tsx # Contact / trial application form
+│   └── Footer.tsx      # Footer with links and contact info
+├── public/             # Static assets (images, icons)
+├── tailwind.config.ts  # Tailwind theme (colors, fonts)
+├── next.config.js
+└── tsconfig.json
+```
 
-- **Tech Stack** — languages, frameworks, key libraries
-- **Installation** — how to clone and set up the dev environment
-- **Running the App** — commands to start development server
-- **Testing** — how to run tests, test conventions, coverage requirements
-- **Linting / Formatting** — tools used, how to run them, auto-fix commands
-- **Environment Variables** — required env vars and where to configure them
-- **Directory Structure** — description of key directories and their purpose
-- **Architecture** — high-level system design, key modules, data flow
-- **CI/CD** — what checks run on PRs, deployment process
+## Conventions
+
+- **Client components** that use React state/hooks must have `'use client'` at the top
+- **Server components** (default) for layout and static sections — no directive needed
+- Custom Tailwind classes (`.btn-primary`, `.section-title`, etc.) live in `globals.css` under `@layer components`
+- All Japanese text is inline in the component; no i18n library used
+- Colors use the `primary` palette (blue) and `accent` palette (amber) defined in `tailwind.config.ts`
+
+## Key Pages / Sections
+
+| Section | Component | Description |
+|---|---|---|
+| Hero | `Hero.tsx` | Gradient hero with headline, stats, CTA buttons |
+| Features | `Features.tsx` | 6-card grid explaining why students choose 稲義塾 |
+| Contact | `ContactForm.tsx` | Trial lesson application form with grade/subject selects |
+
+## Future Sections to Add
+
+- **Pricing** — course plans and fees
+- **Testimonials** — student/parent success stories
+- **FAQ** — common questions
+- **Blog / Study Tips** — SEO content
+- **Backend / API route** — wire up ContactForm to real email service (e.g., Resend, SendGrid)
 
 ---
 
